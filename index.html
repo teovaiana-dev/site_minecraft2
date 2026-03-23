@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mon Serveur Minecraft</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: url("https://wallpapercave.com/wp/wp2757874.jpg");
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.7);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 60px;
+      color: #00ff99;
+    }
+
+    .ip {
+      font-size: 25px;
+      margin: 20px;
+      color: yellow;
+    }
+
+    .status {
+      font-size: 20px;
+      margin: 10px;
+    }
+
+    .visits {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #00ffff;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #00ff99;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay">
+  <h1>🔥 Mon Serveur Minecraft 🔥</h1>
+
+  <div class="ip">IP : donutsmp.net</div>
+
+  <div class="status" id="status">Chargement du serveur...</div>
+
+  <button onclick="copyIP()">📋 Copier l'IP</button>
+
+  <div class="visits">
+    👀 Visites : <span id="visits">0</span>
+  </div>
+</div>
+
+<script>
+// Copier IP
+function copyIP() {
+  navigator.clipboard.writeText("donutsmp.net");
+  alert("IP copiée !");
+}
+
+// Statut du serveur Minecraft
+fetch("https://api.mcsrvstat.us/2/donutsmp.net")
+  .then(res => res.json())
+  .then(data => {
+    if (data.online) {
+      document.getElementById("status").innerHTML =
+        "🟢 En ligne - Joueurs : " + data.players.online + "/" + data.players.max;
+    } else {
+      document.getElementById("status").innerHTML = "🔴 Hors ligne";
+    }
+  });
+
+// Compteur de visites (local)
+let visits = localStorage.getItem("visits");
+if (!visits) visits = 0;
+visits++;
+localStorage.setItem("visits", visits);
+document.getElementById("visits").innerText = visits;
+</script>
+
+</body>
+</html>
